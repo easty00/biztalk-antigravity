@@ -68,6 +68,9 @@ biztalk_antigravity/
 │   ├── index.html
 │   ├── css/style.css
 │   └── js/app.js
+├── docs/
+│   ├── plans/                          # 단계별 구현 계획서 (step1_plan.md, step2_plan.md 등)
+│   └── reports/                        # 단계별 진척 보고서
 ├── .env
 ├── .gitignore
 ├── AGENTS.md
@@ -156,3 +159,4 @@ biztalk_antigravity/
 - 모든 변경사항이 발생하면 (예를 들어 기능이나 요구사항이 변경 되거나, 화면명세가 변경되거나, Source Code가 변경 되거나 라이브러리 버전이 변경되면) 관련된 markdown 문서들도 반드시 업데이트 합니다. 
 - 구현이 완료된 사항들은 `@PRD_업무말투변환기.md\2. 완료 체크리스트`에 모두 체크표시를 해서 완료 되었음을 반드시 표시하세요.
 - `@PRD_업무말투변환기.md\8. 단계별 구현 순서` 에서도 단계별로 구현이 완료되면 체크표시를 해서 완료 되었음을 반드시 표시하세요.
+- 단계별 계획서(`step1_plan.md`, `step2_plan.md` 등)는 `docs/plans/` 폴더에 단계별로 분리하여 남기며, 단일 `plan.md` 파일 내부를 덮어써서 업데이트하지 않습니다. 기타 새로운 문서(진척 보고서 등)는 `docs/` 하위 관련 폴더(예: `docs/reports/`)에 정리합니다.

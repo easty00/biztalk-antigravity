@@ -1,0 +1,304 @@
+:root {
+    --bg-canvas: #F3F5F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --ink-primary: #141B29;
+    --ink-secondary: #526075;
+    --border-line: #D8E0EB;
+    --border-focus: #1D4ED8;
+    --accent-primary: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --status-success: #0F766E;
+    --status-success-bg: #F0FDFA;
+    --status-error: #B91C1C;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+}
+
+.sheet {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-md);
+    padding: 32px;
+}
+
+.sheet-header {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.sheet-header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 14px;
+}
+
+.section-block {
+    margin-top: 24px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.target-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.target-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 14px;
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.target-btn:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-soft);
+}
+
+.target-btn.active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #FFFFFF;
+}
+
+.target-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.target-desc {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    line-height: 1.35;
+}
+
+.target-btn.active .target-desc {
+    color: #DBEAFE;
+}
+
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.65;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: #8A96A8;
+}
+
+textarea[readonly] {
+    background-color: var(--bg-subtle);
+}
+
+textarea:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.status-message {
+    margin: 0;
+    min-height: 22px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+}
+
+.status-message.is-error {
+    color: var(--status-error);
+    font-weight: 500;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 124px;
+    padding: 11px 20px;
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.primary-btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.spinner {
+    display: none;
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+.primary-btn.is-loading .spinner {
+    display: inline-block;
+}
+
+.result-block {
+    padding-top: 24px;
+    border-top: 1px solid var(--border-line);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.result-header .field-label {
+    margin-bottom: 0;
+}
+
+.copy-btn {
+    padding: 7px 14px;
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-btn:hover:not(:disabled) {
+    border-color: var(--ink-secondary);
+    background-color: var(--bg-subtle);
+}
+
+.copy-btn:disabled {
+    color: #9AA5B4;
+    cursor: not-allowed;
+}
+
+.copy-btn.is-copied {
+    color: var(--status-success);
+    border-color: var(--status-success);
+    background-color: var(--status-success-bg);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .page {
+        padding: 20px 14px 36px;
+    }
+
+    .sheet {
+        padding: 22px 18px;
+    }
+
+    .target-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .action-bar {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .target-btn,
+    .primary-btn,
+    .copy-btn {
+        transition: none;
+    }
+
+    .spinner {
+        animation: none;
+    }
+}
