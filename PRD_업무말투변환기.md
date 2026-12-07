@@ -104,7 +104,7 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 배포
 
-- [ ] GitHub 레포지토리에 코드가 올라가 있다
+- [x] GitHub 레포지토리에 코드가 올라가 있다
 - [ ] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
 - [ ] Vercel에서 프론트엔드가 정상 접속된다
 - [ ] 배포된 URL에서 실제 변환이 작동한다
@@ -508,9 +508,21 @@ uvicorn main:app --reload --port 8000
 
 ```json
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/health", "destination": "/api/index.py" },
+    { "source": "/docs", "destination": "/api/index.py" },
+    { "source": "/openapi.json", "destination": "/api/index.py" },
+    { "source": "/css/(.*)", "destination": "/frontend/css/$1" },
+    { "source": "/js/(.*)", "destination": "/frontend/js/$1" },
+    { "source": "/", "destination": "/frontend/index.html" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/**"
+    }
+  }
 }
 ```
 

@@ -1,4 +1,5 @@
-const API_BASE = "http://localhost:8000"; // 배포 시 실제 URL로 변경
+const API_BASE =
+    window.location.protocol === "file:" ? "http://localhost:8000" : "";
 
 const inputTextEl = document.getElementById("inputText");
 const outputTextEl = document.getElementById("outputText");
